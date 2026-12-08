@@ -3,8 +3,6 @@ import {
   Activity,
   BarChart3,
   Bot,
-  Briefcase,
-  CheckCircle2,
   Database,
   DollarSign,
   Edit3,
@@ -19,7 +17,6 @@ import {
   ShieldCheck,
   Users,
   Workflow,
-  XCircle,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
