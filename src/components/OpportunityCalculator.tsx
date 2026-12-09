@@ -110,8 +110,8 @@ export const OpportunityCalculator: React.FC<{
         </span>
       </div>
 
-      {/* Model Selector Tabs */}
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {/* Model Selector Tabs (Responsive Adaptive Wrap) */}
+      <div className="mt-4 flex flex-wrap gap-2 sm:grid sm:grid-cols-4">
         {(
           [
             { id: 'PARTNERSHIP', label: 'Founding Partner' },
@@ -124,9 +124,9 @@ export const OpportunityCalculator: React.FC<{
             key={tab.id}
             type="button"
             onClick={() => setModel(tab.id)}
-            className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+            className={`flex-1 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition ${
               model === tab.id
-                ? 'border-brand-700 bg-brand-700 text-white'
+                ? 'border-brand-700 bg-brand-700 text-white shadow-sm'
                 : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
             }`}
           >
