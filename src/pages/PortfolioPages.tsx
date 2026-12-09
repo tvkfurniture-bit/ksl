@@ -199,7 +199,7 @@ export const OpportunitiesListPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Results Grid (16:9 aspect-video covers) */}
+      {/* Results Grid */}
       {loadingPortfolio ? (
         <div className="mt-6 sm:mt-8 grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
@@ -228,7 +228,7 @@ export const OpportunitiesListPage: React.FC = () => {
                 <ProjectVisualCover project={project} className="aspect-video w-full" />
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-brand-300">
+                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-indigo-300">
                       {project.Category || 'Digital Business'}
                     </span>
                     <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
@@ -498,7 +498,7 @@ export const ProjectDetailPage: React.FC = () => {
         <span className="text-slate-900 dark:text-white">{project.ProjectName}</span>
       </div>
 
-      {/* Top Commercial Dossier Header (Enforcing Exact 16:9 Aspect-Video on All Viewports) */}
+      {/* Top Commercial Dossier Header (Clean Straight Typography & Balanced Layout) */}
       <div className="grid items-stretch gap-6 sm:gap-8 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-card lg:grid-cols-12 lg:p-8 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col justify-between lg:col-span-5">
           <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-950 shadow-soft">
@@ -531,10 +531,15 @@ export const ProjectDetailPage: React.FC = () => {
             <h1 className="mt-3 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl lg:text-4xl dark:text-white">
               {project.ProjectName}
             </h1>
-            <p className="mt-1.5 text-xs sm:text-sm lg:text-base font-medium text-brand-700 dark:text-brand-400">
-              {project.Tagline}
-            </p>
-            <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+
+            {/* Typography Fix: Crisp straight lead tagline & structured description rhythm */}
+            <div className="mt-2.5 rounded-xl border border-indigo-100 bg-indigo-50/50 p-3 sm:p-3.5 dark:border-indigo-950 dark:bg-indigo-950/30">
+              <p className="text-xs sm:text-sm font-semibold leading-snug text-brand-900 dark:text-indigo-200">
+                {project.Tagline}
+              </p>
+            </div>
+
+            <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
               {project.FullDescription || project.ShortDescription}
             </p>
           </div>
