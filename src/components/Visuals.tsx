@@ -105,7 +105,8 @@ export const ProjectVisualCover: React.FC<{
 };
 
 /**
- * Homepage Hero Visual: Authentic SaaS Venture Studio & Automation Architecture Mockup.
+ * Homepage Hero Visual: SaaS Venture Studio & Automation Architecture Mockup.
+ * (Fixed for straight, un-cramped reading on mobile viewports)
  */
 export const HeroPortfolioIllustration: React.FC = () => {
   return (
@@ -126,81 +127,81 @@ export const HeroPortfolioIllustration: React.FC = () => {
         </div>
 
         {/* Mockup Body */}
-        <div className="space-y-4 p-5">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-indigo-100 bg-indigo-50/70 p-3.5 dark:border-indigo-900/50 dark:bg-indigo-950/40">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+        <div className="space-y-3.5 p-4 sm:p-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+            <div className="rounded-xl border border-indigo-100 bg-indigo-50/70 p-3 sm:p-3.5 dark:border-indigo-900/50 dark:bg-indigo-950/40">
+              <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
                 Asset Readiness
               </div>
-              <div className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
+              <div className="mt-1 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                 Codebase + Docs + Infra
               </div>
-              <div className="mt-2 flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                Zero-Build Launch Path
+              <div className="mt-1.5 flex items-center gap-1.5 text-[11px] sm:text-xs text-emerald-700 dark:text-emerald-400">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                <span>Zero-Build Launch Path</span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-emerald-100 bg-emerald-50/70 p-3.5 dark:border-emerald-900/50 dark:bg-emerald-950/40">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+            <div className="rounded-xl border border-emerald-100 bg-emerald-50/70 p-3 sm:p-3.5 dark:border-emerald-900/50 dark:bg-emerald-950/40">
+              <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                 Participation Paths
               </div>
-              <div className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
+              <div className="mt-1 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                 4 Commercial Models
               </div>
-              <div className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+              <div className="mt-1.5 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300">
                 Acquisition • Partner • Regional • SaaS
               </div>
             </div>
           </div>
 
-          {/* Automated Lifecycle Diagram */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          {/* Automated Lifecycle Diagram (Screenshot 4 Fix: 2x2 grid on mobile, straight lines) */}
+          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 sm:p-4 dark:border-slate-800 dark:bg-slate-800/40">
+            <div className="mb-2.5 flex items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
                 <Workflow className="h-3.5 w-3.5 text-brand-600" />
-                Automated Partner Onboarding Pipeline
+                <span>Partner Onboarding Pipeline</span>
               </span>
-              <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-semibold text-brand-700 dark:bg-brand-900/50 dark:text-brand-300">
+              <span className="whitespace-nowrap rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-semibold text-brand-700 dark:bg-brand-900/50 dark:text-brand-300">
                 Human-Gated NDA
               </span>
             </div>
 
-            <div className="grid grid-cols-4 gap-2 text-center">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {[
                 { step: '01', label: 'Evaluate', sub: 'Dossier & AI Fit' },
-                { step: '02', label: 'NDA Gate', sub: 'Data Room' },
+                { step: '02', label: 'NDA Gate', sub: 'Data Room Access' },
                 { step: '03', label: 'Structure', sub: 'Deal & Terms' },
-                { step: '04', label: 'Operate', sub: 'Tech Support' },
+                { step: '04', label: 'Operate', sub: 'Tech Stewardship' },
               ].map((item) => (
                 <div
                   key={item.step}
-                  className="rounded-lg border border-slate-200 bg-white p-2 shadow-soft dark:border-slate-700 dark:bg-slate-900"
+                  className="rounded-lg border border-slate-200/80 bg-white p-2.5 text-left shadow-soft sm:text-center dark:border-slate-700 dark:bg-slate-900"
                 >
                   <div className="text-[10px] font-bold text-brand-600 dark:text-brand-400">{item.step}</div>
-                  <div className="mt-0.5 text-xs font-semibold text-slate-900 dark:text-white">{item.label}</div>
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400">{item.sub}</div>
+                  <div className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white">{item.label}</div>
+                  <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">{item.sub}</div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Deterministic Capability Footer */}
-          <div className="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3 dark:border-slate-800">
+          <div className="flex items-center justify-between rounded-xl border border-slate-200 px-3.5 py-2.5 sm:px-4 sm:py-3 dark:border-slate-800">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-700 text-white">
-                <Sparkles className="h-4 w-4" />
+              <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-white">
+                <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </div>
               <div>
                 <div className="text-xs font-semibold text-slate-900 dark:text-white">
                   Google Cloud Native Stack
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400">
                   Drive Data Rooms • Calendar Calls • Billing Ledger
                 </div>
               </div>
             </div>
-            <Lock className="h-4 w-4 text-slate-400" />
+            <Lock className="h-3.5 w-3.5 text-slate-400" />
           </div>
         </div>
       </div>
@@ -216,7 +217,7 @@ export const FeatureIllustration: React.FC<{
 }> = ({ variant }) => {
   if (variant === 'architecture') {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
           <span className="text-xs font-semibold text-slate-500">Turnkey Venture Package</span>
           <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
@@ -245,12 +246,12 @@ export const FeatureIllustration: React.FC<{
 
   if (variant === 'dataroom') {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-slate-900 p-6 text-white shadow-card">
+      <div className="rounded-2xl border border-slate-200 bg-slate-900 p-5 sm:p-6 text-white shadow-card">
         <div className="flex items-center gap-2 text-xs font-semibold text-indigo-300">
           <Lock className="h-4 w-4" />
           Gated NDA &amp; Drive Data Room
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
           <div className="rounded-xl bg-slate-800 p-3">
             <div className="text-[11px] text-slate-400">Step 1</div>
             <div className="mt-1 text-xs font-semibold">Digital NDA Signature</div>
@@ -269,20 +270,20 @@ export const FeatureIllustration: React.FC<{
 
   if (variant === 'economics') {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
         <div className="text-xs font-semibold text-slate-500">Deterministic Financial Modeling</div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-lg bg-indigo-50 p-3 dark:bg-indigo-950/60">
-            <div className="text-[11px] text-indigo-700 dark:text-indigo-300">Upfront</div>
-            <div className="mt-1 text-xs font-bold text-slate-900 dark:text-white">Buyout / Setup</div>
+          <div className="rounded-lg bg-indigo-50 p-2.5 sm:p-3 dark:bg-indigo-950/60">
+            <div className="text-[10px] sm:text-[11px] text-indigo-700 dark:text-indigo-300">Upfront</div>
+            <div className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white">Buyout / Setup</div>
           </div>
-          <div className="rounded-lg bg-sky-50 p-3 dark:bg-sky-950/60">
-            <div className="text-[11px] text-sky-700 dark:text-sky-300">Recurring</div>
-            <div className="mt-1 text-xs font-bold text-slate-900 dark:text-white">Monthly SLA</div>
+          <div className="rounded-lg bg-sky-50 p-2.5 sm:p-3 dark:bg-sky-950/60">
+            <div className="text-[10px] sm:text-[11px] text-sky-700 dark:text-sky-300">Recurring</div>
+            <div className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white">Monthly SLA</div>
           </div>
-          <div className="rounded-lg bg-emerald-50 p-3 dark:bg-emerald-950/60">
-            <div className="text-[11px] text-emerald-700 dark:text-emerald-300">Split</div>
-            <div className="mt-1 text-xs font-bold text-slate-900 dark:text-white">Net Profit Share</div>
+          <div className="rounded-lg bg-emerald-50 p-2.5 sm:p-3 dark:bg-emerald-950/60">
+            <div className="text-[10px] sm:text-[11px] text-emerald-700 dark:text-emerald-300">Split</div>
+            <div className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white">Profit Share</div>
           </div>
         </div>
         <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
@@ -296,7 +297,7 @@ export const FeatureIllustration: React.FC<{
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
       <div className="flex items-center gap-2 text-xs font-semibold text-brand-700 dark:text-brand-400">
         <Workflow className="h-4 w-4" />
         Automated Operations Engine
@@ -350,10 +351,10 @@ export const DashboardShowcasePreview: React.FC = () => {
             ))}
           </div>
         </div>
-        <div className="p-6 md:col-span-8">
+        <div className="p-5 sm:p-6 md:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 className="text-base font-bold text-slate-900 dark:text-white">
+              <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 End-to-End Venture Lifecycle Control
               </h4>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -365,26 +366,26 @@ export const DashboardShowcasePreview: React.FC = () => {
             </span>
           </div>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          <div className="mt-4 sm:mt-5 grid gap-2.5 sm:gap-3 sm:grid-cols-3">
             <div className="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
               <div className="text-[11px] font-medium text-slate-500">Data Isolation</div>
-              <div className="mt-1 text-sm font-bold text-slate-900 dark:text-white">Per-Partner Scope</div>
+              <div className="mt-1 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Per-Partner Scope</div>
             </div>
             <div className="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
               <div className="text-[11px] font-medium text-slate-500">Audit Trail</div>
-              <div className="mt-1 text-sm font-bold text-slate-900 dark:text-white">Append-Only Logs</div>
+              <div className="mt-1 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Append-Only Logs</div>
             </div>
             <div className="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
               <div className="text-[11px] font-medium text-slate-500">AI Assistance</div>
-              <div className="mt-1 text-sm font-bold text-slate-900 dark:text-white">Gemini + Fallback</div>
+              <div className="mt-1 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Gemini + Fallback</div>
             </div>
           </div>
 
-          <div className="mt-5 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60">
+          <div className="mt-4 sm:mt-5 rounded-xl bg-slate-50 p-3.5 sm:p-4 dark:bg-slate-800/60">
             <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
               Automated Weekly Backups &amp; Quota Monitoring
             </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
               Every Google Sheets write is protected by ScriptLock concurrency control and backed up weekly to Google Drive.
             </p>
           </div>
@@ -416,15 +417,15 @@ export const SocialShareBar: React.FC<{
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
         <Share2 className="h-3.5 w-3.5" /> Share:
       </span>
       <a
         href={`https://wa.me/?text=${encodedText}${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300"
+        className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300"
       >
         <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
       </a>
@@ -432,7 +433,7 @@ export const SocialShareBar: React.FC<{
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
       >
         LinkedIn
       </a>
@@ -440,22 +441,22 @@ export const SocialShareBar: React.FC<{
         href={`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
       >
         X
       </a>
       <a
         href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodedText}${encodedUrl}`}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
       >
         <Mail className="h-3.5 w-3.5" /> Email
       </a>
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
       >
-        <Copy className="h-3.5 w-3.5" /> Copy Link
+        <Copy className="h-3.5 w-3.5" /> Copy
       </button>
     </div>
   );
