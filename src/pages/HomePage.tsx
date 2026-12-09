@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Globe2,
+  Headphones,
   Layers,
   Lock,
   Rocket,
@@ -54,8 +55,8 @@ export const HomePage: React.FC = () => {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white py-16 sm:py-24 dark:border-slate-800 dark:bg-slate-950">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <section className="relative overflow-hidden border-b border-slate-200 bg-white py-14 sm:py-20 lg:py-24 dark:border-slate-800 dark:bg-slate-950">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-brand-700 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300">
               <Sparkles className="h-3.5 w-3.5" />
@@ -84,19 +85,36 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
 
-            {/* 2. Architectural Credibility Indicators */}
-            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-slate-100 pt-6 sm:grid-cols-3 dark:border-slate-800">
-              <div>
-                <div className="text-xs font-semibold text-slate-900 dark:text-white">4 Participation Paths</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">Buyout, Partner, Regional, SaaS</div>
+            {/* 2. Architectural Credibility Indicators (Refactored to eliminate text clipping) */}
+            <div className="mt-8 grid grid-cols-1 gap-3.5 border-t border-slate-100 pt-6 sm:grid-cols-3 dark:border-slate-800">
+              <div className="flex items-start gap-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-brand-700 dark:bg-indigo-950/60 dark:text-brand-300">
+                  <Briefcase className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">4 Participation Paths</div>
+                  <div className="text-[11px] leading-tight text-slate-500 dark:text-slate-400">Buyout, Partner, Regional &amp; SaaS</div>
+                </div>
               </div>
-              <div>
-                <div className="text-xs font-semibold text-slate-900 dark:text-white">NDA-Protected Rooms</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">Verified Drive Technical Docs</div>
+
+              <div className="flex items-start gap-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                  <ShieldCheck className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">NDA-Protected Rooms</div>
+                  <div className="text-[11px] leading-tight text-slate-500 dark:text-slate-400">Verified Google Drive Docs</div>
+                </div>
               </div>
-              <div className="col-span-2 sm:col-span-1">
-                <div className="text-xs font-semibold text-slate-900 dark:text-white">Ongoing Tech Support</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">Zero-Coding Operations</div>
+
+              <div className="flex items-start gap-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                  <Headphones className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Ongoing Tech Support</div>
+                  <div className="text-[11px] leading-tight text-slate-500 dark:text-slate-400">Zero-Coding Operations</div>
+                </div>
               </div>
             </div>
           </div>
