@@ -104,27 +104,27 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      {/* Unconfigured Backend Setup Banner */}
+      {/* Backend Setup Notice Banner (Responsive & Mobile-Safe: Zero dark box artifacts) */}
       {!apiConfigured && (
-        <div className="border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/60 dark:text-amber-200">
+        <div className="border-b border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950 dark:border-amber-900 dark:bg-amber-950/70 dark:text-amber-100">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-2 font-medium">
-              <Plug className="h-4 w-4 text-amber-600" />
-              Backend not connected yet. Connect your deployed Google Apps Script Web App URL to load live portfolio data.
+            <span className="flex items-center gap-1.5 font-medium leading-tight">
+              <Plug className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
+              <span>Backend not connected. Connect your Google Apps Script Web App URL to sync live database rows.</span>
             </span>
             <button
               type="button"
               onClick={() => setConnectOpen(true)}
-              className="rounded-md bg-amber-900 px-3 py-1 text-xs font-semibold text-white transition hover:bg-amber-800 dark:bg-amber-600"
+              className="inline-flex shrink-0 items-center rounded-lg bg-amber-800 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm transition hover:bg-amber-700 active:scale-95 dark:bg-amber-600 dark:hover:bg-amber-500"
             >
-              Connect Backend URL
+              Connect URL
             </button>
           </div>
         </div>
       )}
 
       {/* Sticky Navigation Header */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6">
             <Link to="/" className="flex items-center gap-2.5 focus:outline-none">
@@ -399,24 +399,24 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
       </footer>
 
-      {/* Non-Intrusive Floating Cookie Notice (Bottom-Left Pill) */}
+      {/* Sleek, Non-Intrusive Floating Cookie Pill (Mobile-Optimized) */}
       {!cookieAccepted && (
         <aside
           aria-label="Storage and Cookie Notice"
-          className="fixed bottom-4 left-4 z-40 max-w-sm rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 shadow-elevated backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95"
+          className="fixed bottom-3 inset-x-3 z-40 max-w-sm rounded-2xl border border-slate-200/90 bg-white/95 p-3 shadow-elevated backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-auto dark:border-slate-800 dark:bg-slate-900/95"
         >
-          <div className="flex items-start gap-2.5">
-            <div className="flex-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-              We use local browser storage strictly for session tokens, theme, and referral attribution.{' '}
+          <div className="flex items-center gap-2">
+            <div className="flex-1 text-[11px] leading-tight text-slate-600 dark:text-slate-300">
+              Essential storage used for auth, theme &amp; referral links.{' '}
               <Link to="/cookies" className="font-semibold text-brand-700 underline dark:text-brand-400">
-                Learn more
-              </Link>.
+                Policy
+              </Link>
             </div>
             <button
               type="button"
               onClick={acceptCookies}
               aria-label="Accept and close storage notice"
-              className="rounded-lg bg-brand-700 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-brand-800"
+              className="rounded-lg bg-brand-700 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-brand-800 active:scale-95"
             >
               Got It
             </button>
@@ -424,7 +424,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               type="button"
               onClick={acceptCookies}
               aria-label="Dismiss notice"
-              className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
             >
               <X className="h-3.5 w-3.5" />
             </button>
