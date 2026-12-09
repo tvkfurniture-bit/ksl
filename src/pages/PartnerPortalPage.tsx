@@ -26,8 +26,9 @@ import {
   ReferralRecord,
   SupportTicket,
   TaskRecord,
+  UserProfile,
 } from '../types';
-import { apiCall, formatCurrency, isSafeHttpUrl } from '../services/api';
+import { apiCall, formatCurrency, isSafeHttpUrl, setStoredToken } from '../services/api';
 
 type PortalTab = 'overview' | 'deals' | 'documents' | 'support' | 'notifications' | 'profile';
 
@@ -225,13 +226,26 @@ export const PartnerPortalPage: React.FC = () => {
     }
   };
 
+  const handleMarkOneRead = async (notif: NotificationItem) => {
+    if (notif.isRead) return;
+    try {
+      await apiCall('markNotificationRead', { notifId: notif.notifId });
+      loadPortalData();
+    } catch {
+      // Ignore transient error
+    }
+  };
+
   const handleProfileSave = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await apiCall('updateProfile', profileForm);
+      const res = await apiCall<{ user: UserProfile; token?: string }>('updateProfile', profileForm);
+      if (res.token) {
+        setStoredToken(res.token);
+      }
       await refreshUser();
       setProfileForm((prev) => ({ ...prev, currentPassword: '', newPassword: '' }));
-      notify('success', 'Profile updated.');
+      notify('success', res.token ? 'Profile & password updated safely.' : 'Profile updated.');
     } catch (err) {
       notify('error', err instanceof Error ? err.message : 'Failed to update profile.');
     }
@@ -818,7 +832,8 @@ export const PartnerPortalPage: React.FC = () => {
                   notifications.map((n) => (
                     <div
                       key={n.notifId}
-                      className={`rounded-xl border p-4 text-xs ${
+                      onClick={() => handleMarkOneRead(n)}
+                      className={`cursor-pointer rounded-xl border p-4 text-xs transition ${
                         n.isRead
                           ? 'border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900'
                           : 'border-indigo-200 bg-indigo-50/50 dark:border-indigo-900 dark:bg-indigo-950/30'
