@@ -50,6 +50,23 @@ type AdminTab =
   | 'ai'
   | 'settings';
 
+interface AdminBundleResponse {
+  projects: ProjectRecord[];
+  users: UserProfile[];
+  enquiries: EnquiryRecord[];
+  ndas: NdaRecord[];
+  grants: AccessGrantRecord[];
+  deals: DealRecord[];
+  ledger: LedgerEntry[];
+  summary: FinancialSummary;
+  tickets: SupportTicket[];
+  referrals: ReferralRecord[];
+  reviews: VerifiedReview[];
+  campaigns: CampaignRecord[];
+  analytics: AdminAnalyticsData;
+  health: AuditHealthData;
+}
+
 const EMPTY_PROJECT_DRAFT = {
   ProjectID: '',
   ProjectName: '',
@@ -159,37 +176,47 @@ export const AdminDashboardPage: React.FC = () => {
     experiment_2_target: settings.experiment_2_target || '',
   });
 
+  useEffect(() => {
+    setSettingsForm({
+      brand_name: settings.brand_name || 'VenturePort',
+      brand_tagline: settings.brand_tagline || '',
+      support_email: settings.support_email || '',
+      whatsapp_number: settings.whatsapp_number || '',
+      default_currency: settings.default_currency || 'INR',
+      social_linkedin: settings.social_linkedin || '',
+      social_twitter: settings.social_twitter || '',
+      social_youtube: settings.social_youtube || '',
+      social_github: settings.social_github || '',
+      social_whatsapp_channel: settings.social_whatsapp_channel || '',
+      experiment_1_name: settings.experiment_1_name || '',
+      experiment_1_target: settings.experiment_1_target || '',
+      experiment_2_name: settings.experiment_2_name || '',
+      experiment_2_target: settings.experiment_2_target || '',
+    });
+    setExpenseForm((prev) => ({ ...prev, currency: settings.default_currency || 'INR' }));
+  }, [settings]);
+
   const isSuperAdmin = user?.role === 'ADMIN';
   const currency = settings.default_currency || 'INR';
 
   const loadAllAdminData = useCallback(async () => {
     setLoading(true);
     try {
-      const [projRes, usrRes, crmRes, dealRes, supRes, revRes, cmpRes, anaRes, hlthRes] = await Promise.all([
-        apiCall<{ projects: ProjectRecord[] }>('adminListProjects'),
-        apiCall<{ users: UserProfile[] }>('adminListUsers'),
-        apiCall<{ enquiries: EnquiryRecord[]; ndas: NdaRecord[]; grants: AccessGrantRecord[] }>('adminListLeadsAndNdas'),
-        apiCall<{ deals: DealRecord[]; ledger: LedgerEntry[]; summary: FinancialSummary }>('adminListDealsAndFinance'),
-        apiCall<{ tickets: SupportTicket[]; referrals: ReferralRecord[] }>('adminListSupportAndReferrals'),
-        apiCall<{ reviews: VerifiedReview[] }>('adminListReviews'),
-        apiCall<{ campaigns: CampaignRecord[] }>('adminListCampaigns'),
-        apiCall<AdminAnalyticsData>('adminGetAnalytics'),
-        apiCall<AuditHealthData>('adminGetAuditAndHealth', { limit: 80 }),
-      ]);
-      setProjects(projRes.projects || []);
-      setUsers(usrRes.users || []);
-      setEnquiries(crmRes.enquiries || []);
-      setNdas(crmRes.ndas || []);
-      setGrants(crmRes.grants || []);
-      setDeals(dealRes.deals || []);
-      setLedger(dealRes.ledger || []);
-      setFinSummary(dealRes.summary || null);
-      setTickets(supRes.tickets || []);
-      setReferrals(supRes.referrals || []);
-      setReviews(revRes.reviews || []);
-      setCampaigns(cmpRes.campaigns || []);
-      setAnalytics(anaRes);
-      setHealth(hlthRes);
+      const bundle = await apiCall<AdminBundleResponse>('adminGetDashboardBundle', { limit: 80 });
+      setProjects(bundle.projects || []);
+      setUsers(bundle.users || []);
+      setEnquiries(bundle.enquiries || []);
+      setNdas(bundle.ndas || []);
+      setGrants(bundle.grants || []);
+      setDeals(bundle.deals || []);
+      setLedger(bundle.ledger || []);
+      setFinSummary(bundle.summary || null);
+      setTickets(bundle.tickets || []);
+      setReferrals(bundle.referrals || []);
+      setReviews(bundle.reviews || []);
+      setCampaigns(bundle.campaigns || []);
+      setAnalytics(bundle.analytics || null);
+      setHealth(bundle.health || null);
     } catch (err) {
       notify('error', err instanceof Error ? err.message : 'Failed to load admin dashboard.');
     } finally {
@@ -982,8 +1009,56 @@ export const AdminDashboardPage: React.FC = () => {
             </table>
           </div>
 
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
+            <h2 className="font-display text-lg font-bold">NDA Records &amp; Approvals ({ndas.length})</h2>
+            <table className="mt-4 w-full min-w-[680px] text-left text-xs">
+              <thead className="border-b border-slate-200 text-slate-500 dark:border-slate-800">
+                <tr>
+                  <th className="py-2">Signer</th>
+                  <th className="py-2">Project</th>
+                  <th className="py-2">Signed At</th>
+                  <th className="py-2">Status</th>
+                  <th className="py-2">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {ndas.map((n) => (
+                  <tr key={n.ndaId}>
+                    <td className="py-2.5">
+                      <div className="font-bold">{n.signerName}</div>
+                      <div className="text-slate-500">{n.signerEmail}</div>
+                    </td>
+                    <td className="py-2.5">{projectLabel(n.ProjectID)}</td>
+                    <td className="py-2.5 tabular-nums">{String(n.signedAt).substring(0, 10)}</td>
+                    <td className="py-2.5 font-semibold">{n.approvalStatus}</td>
+                    <td className="py-2.5">
+                      {n.approvalStatus === 'PENDING' && (
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleReviewNda(n.ndaId, 'APPROVED')}
+                            className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white"
+                          >
+                            Approve
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleReviewNda(n.ndaId, 'REJECTED')}
+                            className="rounded bg-rose-600 px-2.5 py-1 font-semibold text-white"
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="font-display text-lg font-bold">Active Google Drive Data Room Grants ({grants.length})</h2>
+            <h2 className="font-display text-lg font-bold">Google Drive Data Room Grants ({grants.length})</h2>
             <div className="mt-4 space-y-2 text-xs">
               {grants.map((g) => (
                 <div key={g.grantId} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-100 p-3 dark:border-slate-800">
@@ -1085,7 +1160,7 @@ export const AdminDashboardPage: React.FC = () => {
                   type="number"
                   min={0}
                   placeholder="Upfront Amount"
-                  value={dealDraft.upfrontAmount}
+                  value={dealDraft.upfrontAmount || ''}
                   onChange={(e) => setDealDraft({ ...dealDraft, upfrontAmount: Number(e.target.value) })}
                   className="rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
                 />
@@ -1093,7 +1168,7 @@ export const AdminDashboardPage: React.FC = () => {
                   type="number"
                   min={0}
                   placeholder="Recurring Amount"
-                  value={dealDraft.recurringAmount}
+                  value={dealDraft.recurringAmount || ''}
                   onChange={(e) => setDealDraft({ ...dealDraft, recurringAmount: Number(e.target.value) })}
                   className="rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
                 />
@@ -1112,10 +1187,20 @@ export const AdminDashboardPage: React.FC = () => {
                   min={0}
                   max={100}
                   placeholder="Royalty %"
-                  value={dealDraft.royaltyPercent}
+                  value={dealDraft.royaltyPercent || ''}
                   onChange={(e) => setDealDraft({ ...dealDraft, royaltyPercent: Number(e.target.value) })}
                   className="rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
                 />
+                <div className="sm:col-span-2">
+                  <input
+                    type="number"
+                    min={0}
+                    placeholder="Total Contract Value (leave 0 to auto-compute Upfront + 12mo Recurring)"
+                    value={dealDraft.totalContractValue || ''}
+                    onChange={(e) => setDealDraft({ ...dealDraft, totalContractValue: Number(e.target.value) })}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
+                  />
+                </div>
               </div>
               <button type="submit" className="mt-4 rounded-xl bg-brand-700 px-5 py-2 text-xs font-semibold text-white">
                 Create Deal Proposal
@@ -1171,7 +1256,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <div>
                     <div className="font-bold">{d.dealId} — {projectLabel(d.ProjectID)} ({d.modelType})</div>
                     <div className="text-slate-500">
-                      Partner: {userLabel(d.userId)} • Upfront: {formatCurrency(d.upfrontAmount, currency)} • Recurring: {formatCurrency(d.recurringAmount, currency)}/{d.billingCycle}
+                      Partner: {userLabel(d.userId)} • Value: {formatCurrency(d.totalContractValue, currency)} • Upfront: {formatCurrency(d.upfrontAmount, currency)} • Recurring: {formatCurrency(d.recurringAmount, currency)}/{d.billingCycle}
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
