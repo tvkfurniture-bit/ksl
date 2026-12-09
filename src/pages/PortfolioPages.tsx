@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Calendar,
   CheckCircle2,
+  ChevronDown,
   Code2,
   ExternalLink,
   FileText,
@@ -182,7 +183,7 @@ export const OpportunitiesListPage: React.FC = () => {
                 <ProjectVisualCover project={project} className="h-48 w-full" />
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-brand-300">
+                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-indigo-300">
                       {project.Category || 'Digital Business'}
                     </span>
                     <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
@@ -310,6 +311,7 @@ export const ProjectDetailPage: React.FC = () => {
   const [reviews, setReviews] = useState<VerifiedReview[]>([]);
   const [related, setRelated] = useState<ProjectRecord[]>([]);
   const [loading, setLoading] = useState<boolean>(!project);
+  const [openProjectFaq, setOpenProjectFaq] = useState<number | null>(0);
 
   // Enquiry & Discovery Call State
   const [enqForm, setEnqForm] = useState({
@@ -437,6 +439,9 @@ export const ProjectDetailPage: React.FC = () => {
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
+
+  const projectSpecs = project.extension?.Specs || [];
+  const projectFaqs = project.extension?.FAQs || [];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -673,6 +678,59 @@ export const ProjectDetailPage: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Optional Extended Specifications & Project FAQs (from Project_Extensions) */}
+      {(projectSpecs.length > 0 || projectFaqs.length > 0) && (
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          {projectSpecs.length > 0 && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <h2 className="font-display text-lg font-bold">Specifications &amp; Deliverables</h2>
+              <dl className="mt-4 divide-y divide-slate-100 text-xs dark:divide-slate-800">
+                {projectSpecs.map((spec, idx) =>
+                  typeof spec === 'string' ? (
+                    <div key={idx} className="py-2.5 text-slate-700 dark:text-slate-300">
+                      {spec}
+                    </div>
+                  ) : (
+                    <div key={idx} className="flex justify-between gap-4 py-2.5">
+                      <dt className="font-semibold text-slate-500">{spec.label}</dt>
+                      <dd className="text-right font-medium text-slate-900 dark:text-white">{spec.value}</dd>
+                    </div>
+                  )
+                )}
+              </dl>
+            </div>
+          )}
+
+          {projectFaqs.length > 0 && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <h2 className="font-display text-lg font-bold">Opportunity FAQs</h2>
+              <div className="mt-4 space-y-2">
+                {projectFaqs.map((faq, idx) => {
+                  const open = openProjectFaq === idx;
+                  return (
+                    <div key={idx} className="rounded-lg border border-slate-100 dark:border-slate-800">
+                      <button
+                        type="button"
+                        onClick={() => setOpenProjectFaq(open ? null : idx)}
+                        className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold"
+                      >
+                        <span>{faq.question}</span>
+                        <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+                      </button>
+                      {open && (
+                        <div className="border-t border-slate-100 px-3.5 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                          {faq.answer}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Deterministic Scenario Calculator */}
       <div className="mt-8">
