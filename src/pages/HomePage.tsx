@@ -54,39 +54,41 @@ export const HomePage: React.FC = () => {
 
   return (
     <div>
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white py-14 sm:py-20 lg:py-24 dark:border-slate-800 dark:bg-slate-950">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      {/* 1. Hero Section (Enhanced Mobile Typography & Proportions) */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-white py-10 sm:py-16 lg:py-24 dark:border-slate-800 dark:bg-slate-950">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-brand-700 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              Turnkey Digital Business &amp; SaaS Portfolio
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50/80 px-3 py-1 text-[11px] font-semibold text-brand-700 sm:text-xs dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300">
+              <Sparkles className="h-3 w-3 shrink-0" />
+              <span>Turnkey Digital Business &amp; SaaS Portfolio</span>
             </div>
-            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+
+            <h1 className="mt-3.5 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl lg:leading-[1.12] dark:text-white">
               Launch Ready-to-Monetize SaaS &amp; AI Businesses Without Building From Scratch
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+
+            <p className="mt-3.5 text-sm leading-relaxed text-slate-600 sm:text-base lg:text-lg dark:text-slate-300">
               Explore a curated portfolio of technology-driven ventures—complete with validated target markets, production software, documentation, and ongoing engineering support so you can focus on sales and recurring revenue.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3">
               <Link
                 to="/opportunities"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-3.5 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-800"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-800 active:scale-98"
               >
                 Explore Portfolio <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/matcher"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
               >
                 <Sparkles className="h-4 w-4 text-brand-600" />
                 Run AI Opportunity Matcher
               </Link>
             </div>
 
-            {/* 2. Architectural Credibility Indicators (Refactored to eliminate text clipping) */}
-            <div className="mt-8 grid grid-cols-1 gap-3.5 border-t border-slate-100 pt-6 sm:grid-cols-3 dark:border-slate-800">
+            {/* Architectural Credibility Indicators */}
+            <div className="mt-7 grid grid-cols-1 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-3 sm:gap-4 sm:pt-6 dark:border-slate-800">
               <div className="flex items-start gap-2.5">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-brand-700 dark:bg-indigo-950/60 dark:text-brand-300">
                   <Briefcase className="h-4 w-4" />
@@ -125,27 +127,27 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Problem vs. Solution Comparison */}
-      <section className="py-16 sm:py-20">
+      {/* 2. Problem vs. Solution Comparison */}
+      <section className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl dark:text-white">
+            <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl dark:text-white">
               Skip Months of Engineering Risk. Start Commercializing on Day One.
             </h2>
-            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+            <p className="mt-2.5 text-xs text-slate-600 sm:text-sm lg:text-base dark:text-slate-300">
               {brandName} turns complex software R&amp;D into structured, independently operated digital businesses.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-rose-200/80 bg-white p-7 dark:border-rose-900/40 dark:bg-slate-900">
+          <div className="mt-8 grid gap-5 sm:gap-6 md:grid-cols-2">
+            <div className="rounded-2xl border border-rose-200/80 bg-white p-5 sm:p-7 dark:border-rose-900/40 dark:bg-slate-900">
               <div className="text-xs font-bold uppercase tracking-wider text-rose-600">
                 Traditional Custom Build
               </div>
-              <h3 className="mt-2 text-lg font-bold text-slate-900 dark:text-white">
+              <h3 className="mt-1.5 text-base font-bold text-slate-900 sm:text-lg dark:text-white">
                 Slow, Capital-Heavy &amp; Unvalidated
               </h3>
-              <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <ul className="mt-3.5 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {[
                   '6–12 months spent managing agencies or freelancers before launching',
                   'High upfront capital burned before testing real customer demand',
@@ -160,14 +162,14 @@ export const HomePage: React.FC = () => {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-emerald-200 bg-white p-7 shadow-card dark:border-emerald-900/50 dark:bg-slate-900">
+            <div className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-7 shadow-card dark:border-emerald-900/50 dark:bg-slate-900">
               <div className="text-xs font-bold uppercase tracking-wider text-emerald-600">
                 {brandName} Turnkey Portfolio
               </div>
-              <h3 className="mt-2 text-lg font-bold text-slate-900 dark:text-white">
+              <h3 className="mt-1.5 text-base font-bold text-slate-900 sm:text-lg dark:text-white">
                 Built, Structured &amp; Partner-Ready
               </h3>
-              <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <ul className="mt-3.5 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {[
                   'Defined target market, validated problem, and live software stack',
                   'Flexible entry: Turnkey Buyout, Founding Partner, Regional, or Retainer',
@@ -185,54 +187,54 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Featured Portfolio Opportunities */}
-      <section className="border-y border-slate-200 bg-white py-16 sm:py-20 dark:border-slate-800 dark:bg-slate-900/50">
+      {/* 3. Featured Portfolio Opportunities (16:9 Aspect Ratio) */}
+      <section className="border-y border-slate-200 bg-white py-12 sm:py-16 lg:py-20 dark:border-slate-800 dark:bg-slate-900/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
                 Live Opportunity Catalog
               </span>
-              <h2 className="mt-1 font-display text-3xl font-bold text-slate-900 dark:text-white">
+              <h2 className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
                 Featured Digital Businesses
               </h2>
             </div>
             <Link
               to="/opportunities"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline dark:text-brand-400"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:underline sm:text-sm dark:text-brand-400"
             >
               View All Opportunities <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           {loadingPortfolio ? (
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-6 grid gap-6 md:grid-cols-3">
               {[1, 2, 3].map((s) => (
                 <div
                   key={s}
-                  className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800"
+                  className="aspect-video animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800"
                 />
               ))}
             </div>
           ) : displayProjects.length === 0 ? (
-            <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center dark:border-slate-700 dark:bg-slate-900">
-              <Layers className="mx-auto h-8 w-8 text-slate-400" />
-              <h3 className="mt-3 text-base font-bold text-slate-900 dark:text-white">
+            <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center dark:border-slate-700 dark:bg-slate-900">
+              <Layers className="mx-auto h-7 w-7 text-slate-400" />
+              <h3 className="mt-2 text-sm font-bold text-slate-900 dark:text-white">
                 No Public Projects Published Yet
               </h3>
               <p className="mx-auto mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
-                Connect your Google Sheets backend and publish your first project (or import your CSV rows into the Projects sheet) to showcase opportunities here.
+                Connect your Google Sheets backend and publish your first project to showcase opportunities here.
               </p>
             </div>
           ) : (
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {displayProjects.map((project) => (
                 <article
                   key={project.ProjectID}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-card dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <ProjectVisualCover project={project} className="h-48 w-full" />
-                  <div className="flex flex-1 flex-col p-6">
+                  <ProjectVisualCover project={project} className="aspect-video w-full" />
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-indigo-300">
                         {project.Category || 'SaaS'}
@@ -241,15 +243,15 @@ export const HomePage: React.FC = () => {
                         {project.ReadinessLabel || project.DevelopmentStatus}
                       </span>
                     </div>
-                    <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-white">
+                    <h3 className="mt-2.5 font-display text-lg font-bold text-slate-900 dark:text-white">
                       {project.ProjectName}
                     </h3>
-                    <p className="mt-1.5 line-clamp-3 flex-1 text-sm text-slate-600 dark:text-slate-300">
+                    <p className="mt-1 line-clamp-3 flex-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                       {project.ShortDescription || project.Tagline}
                     </p>
-                    <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
+                    <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs dark:border-slate-800">
                       <div>
-                        <span className="text-slate-500">Entry / Price: </span>
+                        <span className="text-slate-500">Entry: </span>
                         <span className="font-bold text-slate-900 dark:text-white">{project.Price || 'Enquire'}</span>
                       </div>
                       <Link
@@ -267,25 +269,25 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Alternating Key Features with Visual Illustrations */}
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl space-y-16 px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
+      {/* 4. Alternating Key Features with Visual Illustrations */}
+      <section className="py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-12 sm:space-y-16 px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
                 Complete Venture Architecture
               </span>
-              <h2 className="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white">
+              <h2 className="mt-1.5 font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
                 Every Project Ships as an Independent Commercial System
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Each opportunity is structured with a clear target audience, validated problem statement, technology stack, launch milestones, and transparent revenue mechanics.
               </p>
             </div>
             <FeatureIllustration variant="architecture" />
           </div>
 
-          <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div className="order-2 lg:order-1">
               <FeatureIllustration variant="dataroom" />
             </div>
@@ -293,24 +295,24 @@ export const HomePage: React.FC = () => {
               <span className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
                 Protected Evaluation
               </span>
-              <h2 className="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white">
+              <h2 className="mt-1.5 font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
                 Digital NDA &amp; Automated Google Drive Data Rooms
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Review public dossiers openly, then sign a digital NDA in one click to request gated access to technical specifications, architecture blueprints, and commercial terms.
               </p>
             </div>
           </div>
 
-          <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
                 Transparent Modeling &amp; Operations
               </span>
-              <h2 className="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white">
+              <h2 className="mt-1.5 font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
                 Deterministic Economics &amp; Automated Partner Operations
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Model your own customer targets using transparent formulas, book Google Calendar discovery calls, track onboarding checklists, and manage recurring renewals seamlessly.
               </p>
             </div>
@@ -322,16 +324,16 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. How It Works (4-Step Visual Workflow) */}
-      <section className="border-y border-slate-200 bg-white py-16 sm:py-20 dark:border-slate-800 dark:bg-slate-900/50">
+      {/* 5. How It Works (4-Step Visual Workflow) */}
+      <section className="border-y border-slate-200 bg-white py-12 sm:py-16 lg:py-20 dark:border-slate-800 dark:bg-slate-900/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
               From Discovery to Active Operations in 4 Structured Steps
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 num: '01',
@@ -362,18 +364,18 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={step.num}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-display text-2xl font-extrabold text-brand-700/30 dark:text-brand-400/40">
                       {step.num}
                     </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-700 shadow-soft dark:bg-slate-800 dark:text-brand-300">
-                      <Icon className="h-5 w-5" />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-brand-700 shadow-soft dark:bg-slate-800 dark:text-brand-300">
+                      <Icon className="h-4 w-4" />
                     </div>
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{step.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{step.desc}</p>
+                  <h3 className="mt-3 text-sm font-bold text-slate-900 sm:text-base dark:text-white">{step.title}</h3>
+                  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300">{step.desc}</p>
                 </div>
               );
             })}
@@ -381,14 +383,14 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 7. Portal & Command Center Showcase */}
-      <section className="py-16 sm:py-20">
+      {/* 6. Portal & Command Center Showcase */}
+      <section className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
+            <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
               Unified Partner Portal &amp; Venture Command Center
             </h2>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
               Every partner gets isolated access to deals, Drive workspaces, onboarding tasks, billing schedules, and engineering support.
             </p>
           </div>
@@ -396,15 +398,15 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 8. Four Target Segments / Use Cases */}
-      <section className="border-y border-slate-200 bg-white py-16 sm:py-20 dark:border-slate-800 dark:bg-slate-900/50">
+      {/* 7. Four Target Segments / Use Cases */}
+      <section className="border-y border-slate-200 bg-white py-12 sm:py-16 lg:py-20 dark:border-slate-800 dark:bg-slate-900/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
               Built for Four High-Leverage Operator Profiles
             </h2>
           </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icon: Rocket,
@@ -431,13 +433,13 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={card.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-                    <Icon className="h-5 w-5" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                    <Icon className="h-4 w-4" />
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{card.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{card.desc}</p>
+                  <h3 className="mt-3 text-sm font-bold text-slate-900 sm:text-base dark:text-white">{card.title}</h3>
+                  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300">{card.desc}</p>
                 </div>
               );
             })}
@@ -445,23 +447,23 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 9. Participation Models Overview */}
-      <section className="py-16 sm:py-20">
+      {/* 8. Participation Models Overview */}
+      <section className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <h2 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
+              <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
                 Flexible Participation Models
               </h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 Choose the ownership or partnership structure that fits your capital and operational goals.
               </p>
             </div>
-            <Link to="/models" className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-400">
+            <Link to="/models" className="text-xs sm:text-sm font-semibold text-brand-700 hover:underline dark:text-brand-400">
               Compare All Models &rarr;
             </Link>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 title: 'Turnkey Acquisition',
@@ -486,20 +488,20 @@ export const HomePage: React.FC = () => {
             ].map((m) => (
               <div
                 key={m.title}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
               >
                 <div>
-                  <span className="inline-block rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-indigo-300">
+                  <span className="inline-block rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-indigo-300">
                     {m.badge}
                   </span>
-                  <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">{m.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{m.desc}</p>
+                  <h3 className="mt-2.5 text-base font-bold text-slate-900 sm:text-lg dark:text-white">{m.title}</h3>
+                  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300">{m.desc}</p>
                 </div>
                 <Link
                   to="/contact"
-                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-400"
+                  className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-400"
                 >
-                  Request Model Terms <ArrowRight className="h-3.5 w-3.5" />
+                  Request Terms <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
             ))}
@@ -507,29 +509,29 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 10. Verified Partner Testimonials Placeholder (Zero Fabricated Quotes) */}
-      <section className="border-y border-slate-200 bg-white py-14 dark:border-slate-800 dark:bg-slate-900/50">
+      {/* 9. Verified Partner Testimonials Placeholder */}
+      <section className="border-y border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-900/50">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
             <Users className="h-3.5 w-3.5" />
-            Verified Partner Feedback
+            <span>Verified Partner Feedback</span>
           </div>
-          <h2 className="mt-3 font-display text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="mt-2.5 font-display text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
             Authentic Partner Stories — Zero Fabricated Reviews
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-            In accordance with our strict transparency standards, only reviews submitted by verified partners with active or completed deals appear on project pages once published.
+          <p className="mt-1.5 text-xs text-slate-600 sm:text-sm dark:text-slate-300">
+            In accordance with strict transparency standards, only reviews submitted by verified partners with active or completed deals appear on project pages once published.
           </p>
         </div>
       </section>
 
-      {/* 11. Frequently Asked Questions */}
-      <section className="py-16 sm:py-20">
+      {/* 10. Frequently Asked Questions */}
+      <section className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <h2 className="text-center font-display text-3xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-center font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
             Frequently Asked Questions
           </h2>
-          <div className="mt-8 space-y-3">
+          <div className="mt-6 space-y-2.5">
             {HOME_FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -541,13 +543,13 @@ export const HomePage: React.FC = () => {
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-900 dark:text-white"
+                    className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-xs sm:text-sm font-semibold text-slate-900 dark:text-white"
                   >
                     <span>{item.q}</span>
                     <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
-                    <div className="border-t border-slate-100 px-5 py-3.5 text-sm leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                    <div className="border-t border-slate-100 px-4 py-3 text-xs leading-relaxed text-slate-600 sm:text-sm dark:border-slate-800 dark:text-slate-300">
                       {item.a}
                     </div>
                   )}
@@ -555,34 +557,34 @@ export const HomePage: React.FC = () => {
               );
             })}
           </div>
-          <div className="mt-6 text-center">
-            <Link to="/faqs" className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-400">
+          <div className="mt-5 text-center">
+            <Link to="/faqs" className="text-xs sm:text-sm font-semibold text-brand-700 hover:underline dark:text-brand-400">
               Read all FAQs &rarr;
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 12. Final Conversion CTA */}
-      <section className="bg-slate-900 py-16 text-white">
+      {/* 11. Final Conversion CTA */}
+      <section className="bg-slate-900 py-12 text-white sm:py-16">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <Briefcase className="mx-auto h-8 w-8 text-indigo-400" />
-          <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">
+          <Briefcase className="mx-auto h-7 w-7 text-indigo-400 sm:h-8 sm:w-8" />
+          <h2 className="mt-3 font-display text-2xl font-bold sm:text-3xl lg:text-4xl">
             Ready to Launch or Partner on Your Next Digital Venture?
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mx-auto mt-2.5 max-w-2xl text-xs leading-relaxed text-slate-300 sm:text-sm lg:text-base">
             Create your free partner account to unlock NDA Data Rooms, run deterministic revenue models, or schedule a 1-on-1 portfolio consultation.
           </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row sm:gap-3">
             <Link
               to="/register"
-              className="rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-500"
+              className="rounded-xl bg-brand-600 px-5 py-3 text-xs sm:text-sm font-semibold text-white transition hover:bg-brand-500"
             >
               Create Free Partner Account
             </Link>
             <Link
               to="/contact"
-              className="rounded-xl border border-slate-700 bg-slate-800 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-700"
+              className="rounded-xl border border-slate-700 bg-slate-800 px-5 py-3 text-xs sm:text-sm font-semibold text-white transition hover:bg-slate-700"
             >
               Schedule Discovery Call
             </Link>
