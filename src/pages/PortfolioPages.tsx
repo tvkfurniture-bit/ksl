@@ -122,16 +122,16 @@ export const OpportunitiesListPage: React.FC = () => {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
             Turnkey Business Portfolio
           </span>
-          <h1 className="mt-1 font-display text-3xl font-extrabold text-slate-900 sm:text-4xl dark:text-white">
+          <h1 className="mt-1 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl lg:text-4xl dark:text-white">
             Explore Digital Business &amp; SaaS Opportunities
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+          <p className="mt-1.5 max-w-2xl text-xs sm:text-sm text-slate-600 dark:text-slate-300">
             Filter ready-to-launch ventures by sector, partnership availability, and technology stack, or compare up to 3 opportunities side-by-side.
           </p>
         </div>
@@ -148,8 +148,8 @@ export const OpportunitiesListPage: React.FC = () => {
         )}
       </div>
 
-      {/* Filters Toolbar (UI-04 Fixed: Uniform h-11 heights & vertically aligned controls) */}
-      <div className="mt-8 grid items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-soft md:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
+      {/* Filters Toolbar */}
+      <div className="mt-6 sm:mt-8 grid items-center gap-2.5 sm:gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-soft sm:p-3.5 md:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
         <div className="relative md:col-span-5">
           <Search className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
           <input
@@ -157,14 +157,14 @@ export const OpportunitiesListPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, industry, or tech stack..."
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm focus:border-brand-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-xs sm:text-sm focus:border-brand-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800"
           />
         </div>
         <div className="md:col-span-3">
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800"
             aria-label="Filter by category"
           >
             <option value="ALL">All Categories</option>
@@ -177,7 +177,7 @@ export const OpportunitiesListPage: React.FC = () => {
           <select
             value={availabilityFilter}
             onChange={(e) => setAvailabilityFilter(e.target.value)}
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800"
             aria-label="Filter by availability"
           >
             <option value="ALL">All Availability</option>
@@ -187,7 +187,7 @@ export const OpportunitiesListPage: React.FC = () => {
           </select>
         </div>
         <div className="md:col-span-2 md:justify-self-end">
-          <label className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <label className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
             <input
               type="checkbox"
               checked={featuredOnly}
@@ -199,25 +199,25 @@ export const OpportunitiesListPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Results Grid */}
+      {/* Results Grid (16:9 aspect-video covers) */}
       {loadingPortfolio ? (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 sm:mt-8 grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-[420px] animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800" />
+            <div key={i} className="aspect-video animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800" />
           ))}
         </div>
       ) : portfolioError ? (
-        <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+        <div className="mt-6 sm:mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-6 sm:p-8 text-center text-xs sm:text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
           {portfolioError}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
+        <div className="mt-6 sm:mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-8 sm:p-12 text-center dark:border-slate-700 dark:bg-slate-900">
           <Layers className="mx-auto h-8 w-8 text-slate-400" />
-          <h3 className="mt-3 text-base font-bold">No matching opportunities found</h3>
+          <h3 className="mt-3 text-sm font-bold sm:text-base">No matching opportunities found</h3>
           <p className="mt-1 text-xs text-slate-500">Try clearing your search or filter selections.</p>
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 sm:mt-8 grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project) => {
             const isCompared = compareIds.includes(project.ProjectID);
             return (
@@ -225,28 +225,28 @@ export const OpportunitiesListPage: React.FC = () => {
                 key={project.ProjectID}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-card dark:border-slate-800 dark:bg-slate-900"
               >
-                <ProjectVisualCover project={project} className="h-48 w-full" />
-                <div className="flex flex-1 flex-col p-6">
+                <ProjectVisualCover project={project} className="aspect-video w-full" />
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-brand-300">
+                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-brand-300">
                       {project.Category || 'Digital Business'}
                     </span>
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                       {project.ReadinessLabel || project.DevelopmentStatus}
                     </span>
                   </div>
 
-                  <h2 className="mt-3 font-display text-xl font-bold text-slate-900 dark:text-white">
+                  <h2 className="mt-2.5 font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                     {project.ProjectName}
                   </h2>
                   <p className="mt-1 text-xs font-medium text-brand-700 dark:text-brand-400">
                     {project.Tagline}
                   </p>
-                  <p className="mt-2.5 line-clamp-3 flex-1 text-sm text-slate-600 dark:text-slate-300">
+                  <p className="mt-2 line-clamp-3 flex-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                     {project.ShortDescription}
                   </p>
 
-                  <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs dark:bg-slate-800/60">
+                  <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-2.5 sm:p-3 text-xs dark:bg-slate-800/60">
                     <div>
                       <div className="text-[10px] font-medium uppercase text-slate-500">Price / Entry</div>
                       <div className="mt-0.5 font-bold text-slate-900 dark:text-white">{project.Price || 'Enquire'}</div>
@@ -259,7 +259,7 @@ export const OpportunitiesListPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5 dark:border-slate-800">
                     <button
                       type="button"
                       onClick={() => toggleCompare(project.ProjectID)}
@@ -294,9 +294,9 @@ export const OpportunitiesListPage: React.FC = () => {
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[90vh] w-full max-w-5xl overflow-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-elevated dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
-              <h2 className="font-display text-xl font-bold">Opportunity Comparison</h2>
+          <div className="max-h-[90vh] w-full max-w-5xl overflow-auto rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-elevated dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3.5 dark:border-slate-800">
+              <h2 className="font-display text-lg sm:text-xl font-bold">Opportunity Comparison</h2>
               <button
                 type="button"
                 onClick={() => setShowCompareModal(false)}
@@ -306,12 +306,12 @@ export const OpportunitiesListPage: React.FC = () => {
               </button>
             </div>
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[600px] text-left text-xs">
+              <table className="w-full min-w-[560px] text-left text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-800">
-                    <th className="py-3 pr-4 font-semibold text-slate-500">Attribute</th>
+                    <th className="py-2.5 pr-4 font-semibold text-slate-500">Attribute</th>
                     {comparedProjects.map((p) => (
-                      <th key={p.ProjectID} className="px-3 py-3 font-bold text-slate-900 dark:text-white">
+                      <th key={p.ProjectID} className="px-3 py-2.5 font-bold text-slate-900 dark:text-white">
                         {p.ProjectName}
                       </th>
                     ))}
@@ -328,9 +328,9 @@ export const OpportunitiesListPage: React.FC = () => {
                     { label: 'Target Customers', get: (p: ProjectRecord) => p.TargetCustomers },
                   ].map((row) => (
                     <tr key={row.label}>
-                      <td className="py-3 pr-4 font-semibold text-slate-600 dark:text-slate-400">{row.label}</td>
+                      <td className="py-2.5 pr-4 font-semibold text-slate-600 dark:text-slate-400">{row.label}</td>
                       {comparedProjects.map((p) => (
-                        <td key={p.ProjectID} className="px-3 py-3 text-slate-800 dark:text-slate-200">
+                        <td key={p.ProjectID} className="px-3 py-2.5 text-slate-800 dark:text-slate-200">
                           {row.get(p) || '—'}
                         </td>
                       ))}
@@ -461,19 +461,19 @@ export const ProjectDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-16">
-        <div className="h-96 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />
+        <div className="aspect-video animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />
       </div>
     );
   }
 
   if (!project) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-20 text-center">
-        <h1 className="font-display text-2xl font-bold">Opportunity Not Found</h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+      <div className="mx-auto max-w-3xl px-4 py-16 sm:py-20 text-center">
+        <h1 className="font-display text-xl sm:text-2xl font-bold">Opportunity Not Found</h1>
+        <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
           This project may be unpublished or the link is incorrect.
         </p>
-        <Link to="/opportunities" className="mt-6 inline-block rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white">
+        <Link to="/opportunities" className="mt-6 inline-block rounded-xl bg-brand-700 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white">
           Back to Portfolio
         </Link>
       </div>
@@ -492,17 +492,17 @@ export const ProjectDetailPage: React.FC = () => {
   const projectFaqs = Array.isArray(project.extension?.FAQs) ? project.extension.FAQs : [];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-6 text-xs font-medium text-slate-500">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10 sm:px-6 lg:px-8">
+      <div className="mb-4 sm:mb-6 text-xs font-medium text-slate-500">
         <Link to="/opportunities" className="hover:text-brand-700">Portfolio</Link> /{' '}
         <span className="text-slate-900 dark:text-white">{project.ProjectName}</span>
       </div>
 
-      {/* Top Commercial Dossier Header (UI-05 Fixed: Well-balanced split & proportioned visual showcase) */}
-      <div className="grid items-stretch gap-8 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card lg:grid-cols-12 lg:p-8 dark:border-slate-800 dark:bg-slate-900">
+      {/* Top Commercial Dossier Header (Enforcing Exact 16:9 Aspect-Video on All Viewports) */}
+      <div className="grid items-stretch gap-6 sm:gap-8 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-card lg:grid-cols-12 lg:p-8 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col justify-between lg:col-span-5">
-          <div className="overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 p-2 shadow-soft dark:border-slate-800 dark:bg-slate-800/40">
-            <ProjectVisualCover project={project} className="h-64 w-full rounded-xl sm:h-72 lg:h-80" />
+          <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-950 shadow-soft">
+            <ProjectVisualCover project={project} className="aspect-video w-full" />
           </div>
           <div className="mt-4">
             <SocialShareBar
@@ -514,66 +514,66 @@ export const ProjectDetailPage: React.FC = () => {
 
         <div className="flex flex-col justify-between lg:col-span-7">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-indigo-950 dark:text-indigo-300">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold text-brand-700 dark:bg-indigo-950 dark:text-indigo-300">
                 {project.Category}
               </span>
-              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                 {project.ReadinessLabel || project.DevelopmentStatus}
               </span>
               {project.PartnershipAvailability && (
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                   {project.PartnershipAvailability}
                 </span>
               )}
             </div>
 
-            <h1 className="mt-4 font-display text-3xl font-extrabold text-slate-900 sm:text-4xl dark:text-white">
+            <h1 className="mt-3 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl lg:text-4xl dark:text-white">
               {project.ProjectName}
             </h1>
-            <p className="mt-2 text-base font-medium text-brand-700 dark:text-brand-400">
+            <p className="mt-1.5 text-xs sm:text-sm lg:text-base font-medium text-brand-700 dark:text-brand-400">
               {project.Tagline}
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {project.FullDescription || project.ShortDescription}
             </p>
           </div>
 
-          <div className="mt-6 space-y-4">
-            <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3 dark:border-slate-800 dark:bg-slate-800/50">
+          <div className="mt-5 sm:mt-6 space-y-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:p-4 dark:border-slate-800 dark:bg-slate-800/50">
               <div>
-                <div className="text-[11px] font-medium text-slate-500">Entry / Pricing</div>
-                <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">{project.Price || 'Enquire'}</div>
+                <div className="text-[10px] sm:text-[11px] font-medium text-slate-500">Entry / Pricing</div>
+                <div className="mt-0.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">{project.Price || 'Enquire'}</div>
               </div>
               <div>
-                <div className="text-[11px] font-medium text-slate-500">Profit Share</div>
-                <div className="mt-0.5 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="text-[10px] sm:text-[11px] font-medium text-slate-500">Profit Share</div>
+                <div className="mt-0.5 truncate text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">
                   {project.ProfitShare || 'Custom Structure'}
                 </div>
               </div>
-              <div>
-                <div className="text-[11px] font-medium text-slate-500">Build Stage</div>
-                <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+              <div className="col-span-2 sm:col-span-1">
+                <div className="text-[10px] sm:text-[11px] font-medium text-slate-500">Build Stage</div>
+                <div className="mt-0.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                   {project.DevelopmentStatus}
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2 sm:gap-3">
               <a
                 href="#enquiry-section"
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-semibold text-white transition hover:bg-brand-800 active:scale-98"
               >
-                <Send className="h-4 w-4" /> Enquire / Request NDA
+                <Send className="h-3.5 w-3.5" /> Enquire / Request NDA
               </a>
               {isSafeHttpUrl(project.BuyURL) && (
                 <a
                   href={project.BuyURL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-semibold text-white transition hover:bg-emerald-700"
                 >
-                  Direct Buy / WhatsApp <ExternalLink className="h-4 w-4" />
+                  Direct Buy / WhatsApp <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
               {isSafeHttpUrl(project.DemoURL) ? (
@@ -581,14 +581,14 @@ export const ProjectDetailPage: React.FC = () => {
                   href={project.DemoURL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 >
                   <PlayCircle className="h-4 w-4 text-brand-600" /> Live Demo
                 </a>
               ) : project.DemoURL ? (
                 <a
                   href="#enquiry-section"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 >
                   <PlayCircle className="h-4 w-4 text-brand-600" /> Request Demo: {project.DemoURL}
                 </a>
@@ -598,9 +598,9 @@ export const ProjectDetailPage: React.FC = () => {
                   href={project.WebsiteURL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
                 >
-                  Website <ExternalLink className="h-4 w-4" />
+                  Website <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
               {isSafeHttpUrl(project.extension?.TeaserDocURL) && (
@@ -608,9 +608,9 @@ export const ProjectDetailPage: React.FC = () => {
                   href={project.extension.TeaserDocURL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
                 >
-                  <FileText className="h-4 w-4" /> Teaser Brief
+                  <FileText className="h-3.5 w-3.5" /> Teaser Brief
                 </a>
               )}
             </div>
@@ -619,28 +619,28 @@ export const ProjectDetailPage: React.FC = () => {
       </div>
 
       {/* Problem & Solution */}
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="text-base font-bold text-rose-600">Validated Business Problem</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+      <div className="mt-6 sm:mt-8 grid gap-5 sm:gap-6 md:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-sm sm:text-base font-bold text-rose-600">Validated Business Problem</h2>
+          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {project.Problem || 'Problem statement documented inside Data Room.'}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="text-base font-bold text-emerald-600">Turnkey Technology Solution</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-sm sm:text-base font-bold text-emerald-600">Turnkey Technology Solution</h2>
+          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {project.Solution || 'Solution architecture documented inside Data Room.'}
           </p>
         </div>
       </div>
 
       {/* Features & Revenue Streams */}
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+      <div className="mt-6 sm:mt-8 grid gap-5 sm:gap-6 lg:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
             Core Platform Capabilities
           </h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+          <ul className="mt-3.5 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             {projectFeatures.map((f, i) => (
               <li key={i} className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
@@ -650,12 +650,12 @@ export const ProjectDetailPage: React.FC = () => {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
             Business Model &amp; Revenue Streams
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{project.BusinessModel}</p>
-          <ul className="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+          <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">{project.BusinessModel}</p>
+          <ul className="mt-3.5 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             {projectRevenueStreams.map((r, i) => (
               <li key={i} className="flex items-start gap-2.5 rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/60">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
@@ -667,22 +667,22 @@ export const ProjectDetailPage: React.FC = () => {
       </div>
 
       {/* Target Customers, Contributions, Tech Stack & Milestones */}
-      <div className="mt-8 grid gap-6 lg:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="flex items-center gap-2 text-base font-bold">
+      <div className="mt-6 sm:mt-8 grid gap-5 sm:gap-6 lg:grid-cols-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h3 className="flex items-center gap-2 text-sm sm:text-base font-bold">
             <Users className="h-4 w-4 text-brand-600" /> Target Customers &amp; Suitability
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {project.TargetCustomers || 'Entrepreneurs, agencies, and investors.'}
           </p>
-          <h4 className="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <h4 className="mt-4 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
             <Code2 className="h-3.5 w-3.5" /> Technology Stack
           </h4>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {techTags.map((t) => (
               <span
                 key={t}
-                className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"
               >
                 {t}
               </span>
@@ -690,16 +690,16 @@ export const ProjectDetailPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="text-base font-bold">Founder vs. Partner Contribution</h3>
-          <div className="mt-3 space-y-3 text-sm">
-            <div className="rounded-xl bg-indigo-50/70 p-3.5 dark:bg-indigo-950/40">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h3 className="text-sm sm:text-base font-bold">Founder vs. Partner Contribution</h3>
+          <div className="mt-3 space-y-2.5 text-xs sm:text-sm">
+            <div className="rounded-xl bg-indigo-50/70 p-3 dark:bg-indigo-950/40">
               <div className="text-xs font-bold text-brand-700 dark:text-indigo-300">Founder / Technical Side</div>
               <p className="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                 {project.FounderContribution || 'Codebase, infrastructure, upgrades, and manuals.'}
               </p>
             </div>
-            <div className="rounded-xl bg-emerald-50/70 p-3.5 dark:bg-emerald-950/40">
+            <div className="rounded-xl bg-emerald-50/70 p-3 dark:bg-emerald-950/40">
               <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">Partner / Commercial Side</div>
               <p className="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                 {project.PartnerContribution || 'Customer acquisition, demos, and regional expansion.'}
@@ -708,8 +708,8 @@ export const ProjectDetailPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="text-base font-bold">Launch Milestones &amp; Risk Notes</h3>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h3 className="text-sm sm:text-base font-bold">Launch Milestones &amp; Risk Notes</h3>
           <ul className="mt-3 space-y-2 text-xs text-slate-700 dark:text-slate-300">
             {projectMilestones.map((m, i) => (
               <li key={i} className="flex items-start gap-2">
@@ -729,21 +729,21 @@ export const ProjectDetailPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Optional Extended Specifications & Project FAQs (from Project_Extensions) */}
+      {/* Optional Extended Specifications & Project FAQs */}
       {(projectSpecs.length > 0 || projectFaqs.length > 0) && (
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="mt-6 sm:mt-8 grid gap-5 sm:gap-6 lg:grid-cols-2">
           {projectSpecs.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-              <h2 className="font-display text-lg font-bold">Specifications &amp; Deliverables</h2>
-              <dl className="mt-4 divide-y divide-slate-100 text-xs dark:divide-slate-800">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+              <h2 className="font-display text-base sm:text-lg font-bold">Specifications &amp; Deliverables</h2>
+              <dl className="mt-3 divide-y divide-slate-100 text-xs dark:divide-slate-800">
                 {projectSpecs.map((spec, idx) =>
                   spec && typeof spec === 'object' && 'label' in spec && 'value' in spec ? (
-                    <div key={idx} className="flex justify-between gap-4 py-2.5">
+                    <div key={idx} className="flex justify-between gap-3 py-2">
                       <dt className="font-semibold text-slate-500">{String(spec.label)}</dt>
                       <dd className="text-right font-medium text-slate-900 dark:text-white">{String(spec.value)}</dd>
                     </div>
                   ) : (
-                    <div key={idx} className="py-2.5 text-slate-700 dark:text-slate-300">
+                    <div key={idx} className="py-2 text-slate-700 dark:text-slate-300">
                       {formatFlexibleText(spec)}
                     </div>
                   )
@@ -753,9 +753,9 @@ export const ProjectDetailPage: React.FC = () => {
           )}
 
           {projectFaqs.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-              <h2 className="font-display text-lg font-bold">Opportunity FAQs</h2>
-              <div className="mt-4 space-y-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+              <h2 className="font-display text-base sm:text-lg font-bold">Opportunity FAQs</h2>
+              <div className="mt-3 space-y-2">
                 {projectFaqs.map((faq, idx) => {
                   const open = openProjectFaq === idx;
                   return (
@@ -763,13 +763,13 @@ export const ProjectDetailPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setOpenProjectFaq(open ? null : idx)}
-                        className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold"
+                        className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold"
                       >
                         <span>{String(faq?.question || '')}</span>
                         <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
                       </button>
                       {open && (
-                        <div className="border-t border-slate-100 px-3.5 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                        <div className="border-t border-slate-100 px-3 py-2 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
                           {String(faq?.answer || '')}
                         </div>
                       )}
@@ -783,24 +783,24 @@ export const ProjectDetailPage: React.FC = () => {
       )}
 
       {/* Deterministic Scenario Calculator */}
-      <div className="mt-8">
+      <div className="mt-6 sm:mt-8">
         <OpportunityCalculator project={project} defaultCurrency={settings.default_currency || 'INR'} />
       </div>
 
       {/* Enquiry + Digital NDA Section */}
-      <div id="enquiry-section" className="mt-10 grid gap-8 lg:grid-cols-12">
+      <div id="enquiry-section" className="mt-8 sm:mt-10 grid gap-6 sm:gap-8 lg:grid-cols-12">
         <form
           onSubmit={handleEnquirySubmit}
-          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card lg:col-span-7 dark:border-slate-800 dark:bg-slate-900"
+          className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-card lg:col-span-7 dark:border-slate-800 dark:bg-slate-900"
         >
-          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
             Enquire About {project.ProjectName}
           </h2>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Submit your interest and optionally select a preferred UTC discovery call slot.
           </p>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="mt-4 sm:mt-5 grid gap-3 sm:gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-xs font-semibold">Full Name *</label>
               <input
@@ -808,7 +808,7 @@ export const ProjectDetailPage: React.FC = () => {
                 required
                 value={enqForm.fullName}
                 onChange={(e) => setEnqForm({ ...enqForm, fullName: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
             <div>
@@ -818,7 +818,7 @@ export const ProjectDetailPage: React.FC = () => {
                 required
                 value={enqForm.email}
                 onChange={(e) => setEnqForm({ ...enqForm, email: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
             <div>
@@ -827,7 +827,7 @@ export const ProjectDetailPage: React.FC = () => {
                 type="text"
                 value={enqForm.phone}
                 onChange={(e) => setEnqForm({ ...enqForm, phone: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
             <div>
@@ -835,7 +835,7 @@ export const ProjectDetailPage: React.FC = () => {
               <select
                 value={enqForm.buyerType}
                 onChange={(e) => setEnqForm({ ...enqForm, buyerType: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800"
               >
                 <option value="ENTREPRENEUR">Entrepreneur</option>
                 <option value="AGENCY">Digital Agency</option>
@@ -848,7 +848,7 @@ export const ProjectDetailPage: React.FC = () => {
               <select
                 value={enqForm.modelInterest}
                 onChange={(e) => setEnqForm({ ...enqForm, modelInterest: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800"
               >
                 <option value="PARTNERSHIP">Founding Partnership</option>
                 <option value="ACQUISITION">Turnkey Acquisition</option>
@@ -858,44 +858,44 @@ export const ProjectDetailPage: React.FC = () => {
             </div>
             <div>
               <label className="flex items-center gap-1 text-xs font-semibold">
-                <Calendar className="h-3.5 w-3.5 text-brand-600" /> Preferred Call Slot (Optional)
+                <Calendar className="h-3.5 w-3.5 text-brand-600" /> Preferred Call Slot
               </label>
               <input
                 type="datetime-local"
                 value={enqForm.preferredSlotIso}
                 onChange={(e) => setEnqForm({ ...enqForm, preferredSlotIso: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
           </div>
 
-          <div className="mt-4">
+          <div className="mt-3.5">
             <label className="block text-xs font-semibold">Target Market &amp; Goals</label>
             <textarea
               rows={3}
               value={enqForm.message}
               onChange={(e) => setEnqForm({ ...enqForm, message: e.target.value })}
               placeholder="Share your target city/vertical, distribution experience, or questions..."
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm dark:border-slate-700 dark:bg-slate-800"
             />
           </div>
 
           <button
             type="submit"
             disabled={submittingEnq}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-800 disabled:opacity-60"
+            className="mt-4 sm:mt-5 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-3 text-xs sm:text-sm font-semibold text-white transition hover:bg-brand-800 disabled:opacity-60"
           >
-            <Send className="h-4 w-4" />
+            <Send className="h-3.5 w-3.5" />
             {submittingEnq ? 'Submitting...' : 'Submit Enquiry'}
           </button>
         </form>
 
         {/* Gated Data Room / Digital NDA Card */}
-        <div className="rounded-2xl border border-slate-200 bg-slate-900 p-6 text-white shadow-card lg:col-span-5">
+        <div className="rounded-2xl border border-slate-200 bg-slate-900 p-5 sm:p-6 text-white shadow-card lg:col-span-5">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-300">
             <Lock className="h-4 w-4" /> Gated Technical Data Room
           </div>
-          <h3 className="mt-2 font-display text-xl font-bold">
+          <h3 className="mt-2 font-display text-lg sm:text-xl font-bold">
             Request NDA &amp; Architecture Access
           </h3>
           <p className="mt-2 text-xs leading-relaxed text-slate-300">
@@ -903,7 +903,7 @@ export const ProjectDetailPage: React.FC = () => {
           </p>
 
           {user ? (
-            <form onSubmit={handleNdaSubmit} className="mt-5 space-y-4">
+            <form onSubmit={handleNdaSubmit} className="mt-4 sm:mt-5 space-y-3.5">
               <div>
                 <label className="block text-xs font-semibold text-slate-200">Company / Entity Name</label>
                 <input
@@ -911,7 +911,7 @@ export const ProjectDetailPage: React.FC = () => {
                   value={ndaCompany}
                   onChange={(e) => setNdaCompany(e.target.value)}
                   placeholder="Optional company name"
-                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white"
+                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs sm:text-sm text-white"
                 />
               </div>
               <label className="flex items-start gap-2.5 text-xs text-slate-300">
@@ -929,21 +929,21 @@ export const ProjectDetailPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submittingNda}
-                className="w-full rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60"
+                className="w-full rounded-xl bg-brand-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60"
               >
                 {submittingNda ? 'Submitting NDA...' : 'Sign & Request Data Room'}
               </button>
             </form>
           ) : (
-            <div className="mt-6 rounded-xl border border-slate-700 bg-slate-800/80 p-4">
+            <div className="mt-5 rounded-xl border border-slate-700 bg-slate-800/80 p-4">
               <p className="text-xs text-slate-300">
                 Sign in or create a free Partner account to digitally execute your NDA and track approval status.
               </p>
-              <div className="mt-4 flex gap-2">
-                <Link to="/register" className="rounded-lg bg-brand-600 px-4 py-2 text-xs font-semibold text-white">
+              <div className="mt-3.5 flex gap-2">
+                <Link to="/register" className="rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white">
                   Create Account
                 </Link>
-                <Link to="/login" className="rounded-lg border border-slate-600 px-4 py-2 text-xs font-semibold text-white">
+                <Link to="/login" className="rounded-lg border border-slate-600 px-3.5 py-2 text-xs font-semibold text-white">
                   Sign In
                 </Link>
               </div>
@@ -953,14 +953,14 @@ export const ProjectDetailPage: React.FC = () => {
       </div>
 
       {/* Verified Partner Reviews */}
-      <div className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="font-display text-lg font-bold">Verified Partner Reviews</h2>
+      <div className="mt-8 sm:mt-12 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="font-display text-base sm:text-lg font-bold">Verified Partner Reviews</h2>
         {reviews.length === 0 ? (
           <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
             No verified partner reviews published for this venture yet. Only partners with active or completed deals may submit reviews.
           </p>
         ) : (
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="mt-4 grid gap-3.5 sm:gap-4 md:grid-cols-2">
             {reviews.map((rev) => (
               <div key={rev.reviewId} className="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/50">
                 <div className="flex items-center justify-between">
@@ -973,7 +973,7 @@ export const ProjectDetailPage: React.FC = () => {
                     Verified Partner
                   </span>
                 </div>
-                <h4 className="mt-2 text-sm font-bold">{rev.headline}</h4>
+                <h4 className="mt-2 text-xs sm:text-sm font-bold">{rev.headline}</h4>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{rev.comment}</p>
               </div>
             ))}
@@ -983,16 +983,16 @@ export const ProjectDetailPage: React.FC = () => {
 
       {/* Related Opportunities */}
       {related.length > 0 && (
-        <div className="mt-12">
-          <h2 className="font-display text-xl font-bold">Related Opportunities</h2>
-          <div className="mt-4 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 sm:mt-12">
+          <h2 className="font-display text-lg sm:text-xl font-bold">Related Opportunities</h2>
+          <div className="mt-4 grid gap-5 sm:gap-6 md:grid-cols-3">
             {related.map((rel) => (
               <Link
                 key={rel.ProjectID}
                 to={`/opportunities/${rel.Slug}`}
                 className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-card dark:border-slate-800 dark:bg-slate-900"
               >
-                <ProjectVisualCover project={rel} className="h-36 w-full" />
+                <ProjectVisualCover project={rel} className="aspect-video w-full" />
                 <div className="p-4">
                   <div className="text-sm font-bold">{rel.ProjectName}</div>
                   <div className="mt-1 text-xs text-slate-500">{rel.Price}</div>
@@ -1040,45 +1040,45 @@ export const ParticipationModelsPage: React.FC = () => {
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
         <span className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
           Commercial Participation Structures
         </span>
-        <h1 className="mt-1 font-display text-3xl font-extrabold sm:text-4xl">
+        <h1 className="mt-1 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold">
           Choose How You Participate &amp; Scale
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
           Whether you prefer outright asset ownership, capital-light profit sharing, or territory exclusivity, every structure keeps technical operations streamlined.
         </p>
       </div>
 
-      <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <table className="w-full min-w-[680px] text-left text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-800/60">
+      <div className="mt-6 sm:mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900">
+        <table className="w-full min-w-[620px] text-left text-xs sm:text-sm">
+          <thead className="border-b border-slate-200 bg-slate-50 text-[10px] sm:text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-800/60">
             <tr>
-              <th className="px-6 py-4">Participation Model</th>
-              <th className="px-6 py-4">Best Suited For</th>
-              <th className="px-6 py-4">Upfront Commitment</th>
-              <th className="px-6 py-4">Recurring Structure</th>
-              <th className="px-6 py-4">Engineering Backing</th>
+              <th className="px-5 py-3.5">Participation Model</th>
+              <th className="px-5 py-3.5">Best Suited For</th>
+              <th className="px-5 py-3.5">Upfront Commitment</th>
+              <th className="px-5 py-3.5">Recurring Structure</th>
+              <th className="px-5 py-3.5">Engineering Backing</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {rows.map((r) => (
               <tr key={r.name}>
-                <td className="px-6 py-4 font-bold text-slate-900 dark:text-white">{r.name}</td>
-                <td className="px-6 py-4 text-slate-600 dark:text-slate-300">{r.bestFor}</td>
-                <td className="px-6 py-4 text-slate-600 dark:text-slate-300">{r.upfront}</td>
-                <td className="px-6 py-4 font-medium text-emerald-700 dark:text-emerald-400">{r.ongoing}</td>
-                <td className="px-6 py-4 text-slate-600 dark:text-slate-300">{r.techSupport}</td>
+                <td className="px-5 py-3.5 font-bold text-slate-900 dark:text-white">{r.name}</td>
+                <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">{r.bestFor}</td>
+                <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">{r.upfront}</td>
+                <td className="px-5 py-3.5 font-medium text-emerald-700 dark:text-emerald-400">{r.ongoing}</td>
+                <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">{r.techSupport}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-8 sm:mt-10">
         <OpportunityCalculator defaultCurrency={settings.default_currency || 'INR'} />
       </div>
     </div>
@@ -1110,39 +1110,39 @@ export const HowItWorksPage: React.FC = () => {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
       <div className="text-center">
         <span className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
           Operational Blueprint
         </span>
-        <h1 className="mt-1 font-display text-3xl font-extrabold sm:text-4xl">
+        <h1 className="mt-1 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold">
           How Venture Onboarding Works
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+        <p className="mx-auto mt-2.5 max-w-2xl text-xs sm:text-sm text-slate-600 dark:text-slate-300">
           A transparent, security-gated process engineered to move partners from discovery to active revenue operations quickly.
         </p>
       </div>
 
-      <div className="mt-10 space-y-6">
+      <div className="mt-8 space-y-4 sm:space-y-6">
         {steps.map((s) => (
           <div
             key={s.step}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900"
+            className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
               {s.step}
             </div>
-            <h2 className="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white">{s.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{s.desc}</p>
+            <h2 className="mt-1 font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">{s.title}</h2>
+            <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">{s.desc}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-10 flex justify-center gap-4">
-        <Link to="/opportunities" className="rounded-xl bg-brand-700 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-800">
+      <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+        <Link to="/opportunities" className="rounded-xl bg-brand-700 px-6 py-3 text-xs sm:text-sm font-semibold text-white text-center hover:bg-brand-800">
           Browse Portfolio
         </Link>
-        <Link to="/matcher" className="rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold dark:border-slate-700">
+        <Link to="/matcher" className="rounded-xl border border-slate-300 px-6 py-3 text-xs sm:text-sm font-semibold text-center dark:border-slate-700">
           Try AI Matcher
         </Link>
       </div>
