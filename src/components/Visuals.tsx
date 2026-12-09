@@ -15,13 +15,14 @@ import { ProjectRecord } from '../types';
 import { isSafeHttpUrl } from '../services/api';
 
 /**
- * Renders a project's ImageURL safely (with no-referrer for Google Drive lh3 URLs)
- * and falls back seamlessly to a bespoke category-themed geometric SVG cover.
+ * Standardized 16:9 Widescreen (aspect-video) Project Cover Component
+ * Safely renders ImageURL (with no-referrer for Google Drive links)
+ * and falls back to a clean, 16:9 vector illustration with zero layout shift.
  */
 export const ProjectVisualCover: React.FC<{
   project: Pick<ProjectRecord, 'ProjectName' | 'Category' | 'ImageURL' | 'ReadinessLabel'>;
   className?: string;
-}> = ({ project, className = 'h-48 w-full' }) => {
+}> = ({ project, className = 'aspect-video w-full' }) => {
   const [imgFailed, setImgFailed] = useState(false);
   const hasValidImg = isSafeHttpUrl(project.ImageURL) && !imgFailed;
 
@@ -30,11 +31,13 @@ export const ProjectVisualCover: React.FC<{
     ? 'from-sky-600 via-indigo-700 to-slate-900'
     : catLower.includes('retail') || catLower.includes('commerce')
     ? 'from-indigo-600 via-violet-700 to-slate-900'
-    : 'from-emerald-600 via-teal-700 to-slate-900';
+    : catLower.includes('agri') || catLower.includes('farm')
+    ? 'from-emerald-600 via-teal-700 to-slate-900'
+    : 'from-brand-700 via-indigo-800 to-slate-900';
 
   if (hasValidImg) {
     return (
-      <div className={`relative overflow-hidden bg-slate-900 ${className}`}>
+      <div className={`relative overflow-hidden rounded-2xl bg-slate-950 shadow-soft ${className}`}>
         <img
           src={project.ImageURL}
           alt={project.ProjectName}
@@ -43,44 +46,58 @@ export const ProjectVisualCover: React.FC<{
           onError={() => setImgFailed(true)}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+          <span className="rounded-full bg-black/40 px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-md">
+            {project.Category}
+          </span>
+        </div>
       </div>
     );
   }
 
   return (
     <div
-      className={`relative flex flex-col justify-between overflow-hidden bg-gradient-to-br ${gradientClass} p-5 text-white ${className}`}
+      className={`relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br ${gradientClass} p-4 sm:p-5 text-white shadow-soft ${className}`}
       role="img"
-      aria-label={`${project.ProjectName} illustration`}
+      aria-label={`${project.ProjectName} visual representation`}
     >
       <svg
         viewBox="0 0 320 180"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
         aria-hidden="true"
       >
         <defs>
-          <pattern id="vp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="white" strokeWidth="0.6" />
+          <pattern id="vp-grid-169" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" strokeWidth="0.6" />
           </pattern>
         </defs>
-        <rect width="320" height="180" fill="url(#vp-grid)" />
-        <circle cx="265" cy="40" r="54" fill="white" fillOpacity="0.14" />
-        <rect x="200" y="96" width="96" height="58" rx="10" fill="white" fillOpacity="0.12" />
-        <path d="M24 136 L96 86 L154 114 L228 56" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+        <rect width="320" height="180" fill="url(#vp-grid-169)" />
+        <circle cx="260" cy="40" r="50" fill="white" fillOpacity="0.16" />
+        <rect x="180" y="90" width="110" height="60" rx="12" fill="white" fillOpacity="0.14" />
+        <path d="M20 140 L90 85 L150 115 L230 50" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
 
       <div className="relative z-10 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md">
           <Layers className="h-3 w-3" />
-          {project.Category || 'Digital Venture'}
+          {project.Category || 'Turnkey Venture'}
         </span>
+        {project.ReadinessLabel && (
+          <span className="hidden rounded-full bg-black/20 px-2 py-0.5 text-[10px] font-medium backdrop-blur-sm sm:inline-block">
+            {project.ReadinessLabel}
+          </span>
+        )}
       </div>
 
       <div className="relative z-10">
-        <div className="text-lg font-bold tracking-tight text-white">{project.ProjectName}</div>
+        <div className="font-display text-base font-bold tracking-tight text-white sm:text-lg">
+          {project.ProjectName}
+        </div>
         {project.ReadinessLabel && (
-          <div className="mt-1 text-xs font-medium text-indigo-100">{project.ReadinessLabel}</div>
+          <div className="mt-0.5 text-[11px] font-medium text-indigo-100 sm:hidden">
+            {project.ReadinessLabel}
+          </div>
         )}
       </div>
     </div>
