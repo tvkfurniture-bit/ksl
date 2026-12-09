@@ -67,6 +67,36 @@ interface AdminBundleResponse {
   health: AuditHealthData;
 }
 
+function serializeArrayForEditor(arr: unknown[] | undefined): string {
+  if (!Array.isArray(arr) || arr.length === 0) return '';
+  return arr
+    .map((item) => {
+      if (typeof item === 'object' && item !== null) {
+        return JSON.stringify(item);
+      }
+      return String(item ?? '');
+    })
+    .join('\n');
+}
+
+function deserializeLinesFromEditor(text: string): unknown[] {
+  if (!text || !text.trim()) return [];
+  return text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      if (line.startsWith('{') && line.endsWith('}')) {
+        try {
+          return JSON.parse(line);
+        } catch {
+          return line;
+        }
+      }
+      return line;
+    });
+}
+
 const EMPTY_PROJECT_DRAFT = {
   ProjectID: '',
   ProjectName: '',
@@ -253,10 +283,10 @@ export const AdminDashboardPage: React.FC = () => {
       FullDescription: p.FullDescription,
       Problem: p.Problem,
       Solution: p.Solution,
-      FeaturesText: (p.Features || []).join('\n'),
+      FeaturesText: serializeArrayForEditor(p.Features),
       TargetCustomers: p.TargetCustomers,
       BusinessModel: p.BusinessModel,
-      RevenueStreamsText: (p.RevenueStreams || []).join('\n'),
+      RevenueStreamsText: serializeArrayForEditor(p.RevenueStreams),
       DevelopmentStatus: p.DevelopmentStatus,
       ReadinessLabel: p.ReadinessLabel,
       TechnologyStack: p.TechnologyStack,
@@ -264,7 +294,7 @@ export const AdminDashboardPage: React.FC = () => {
       PartnerContribution: p.PartnerContribution,
       PartnershipAvailability: p.PartnershipAvailability,
       ProfitShare: p.ProfitShare,
-      LaunchMilestonesText: (p.LaunchMilestones || []).join('\n'),
+      LaunchMilestonesText: serializeArrayForEditor(p.LaunchMilestones),
       RiskNotes: p.RiskNotes,
       ImageURL: p.ImageURL,
       DemoURL: p.DemoURL,
@@ -289,9 +319,9 @@ export const AdminDashboardPage: React.FC = () => {
     try {
       await apiCall('adminSaveProject', {
         ...editingProj,
-        Features: editingProj.FeaturesText.split('\n').map((s) => s.trim()).filter(Boolean),
-        RevenueStreams: editingProj.RevenueStreamsText.split('\n').map((s) => s.trim()).filter(Boolean),
-        LaunchMilestones: editingProj.LaunchMilestonesText.split('\n').map((s) => s.trim()).filter(Boolean),
+        Features: deserializeLinesFromEditor(editingProj.FeaturesText),
+        RevenueStreams: deserializeLinesFromEditor(editingProj.RevenueStreamsText),
+        LaunchMilestones: deserializeLinesFromEditor(editingProj.LaunchMilestonesText),
         extension: {
           DataRoomFolderId: editingProj.DataRoomFolderId,
           TeaserDocURL: editingProj.TeaserDocURL,
