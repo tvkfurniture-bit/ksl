@@ -26,6 +26,51 @@ import { apiCall, getStoredTrackingParams, isSafeHttpUrl } from '../services/api
 import { ProjectVisualCover, SocialShareBar } from '../components/Visuals';
 import { OpportunityCalculator } from '../components/OpportunityCalculator';
 
+function formatFlexibleText(item: unknown): string {
+  if (typeof item === 'string' || typeof item === 'number' || typeof item === 'boolean') {
+    return String(item);
+  }
+  if (item && typeof item === 'object') {
+    const obj = item as Record<string, unknown>;
+    const main =
+      obj.title || obj.name || obj.feature || obj.stream || obj.label || obj.text || obj.description;
+    const sub =
+      obj.description && obj.description !== main
+        ? obj.description
+        : obj.value || obj.amount || obj.detail;
+    if (main && sub) return `${String(main)} — ${String(sub)}`;
+    if (main) return String(main);
+    return Object.entries(obj)
+      .map(([k, v]) => `${k}: ${String(v ?? '')}`)
+      .join(' • ');
+  }
+  return '';
+}
+
+function renderMilestoneItem(m: unknown): React.ReactNode {
+  if (typeof m === 'string' || typeof m === 'number') {
+    return <span>{String(m)}</span>;
+  }
+  if (m && typeof m === 'object') {
+    const obj = m as Record<string, unknown>;
+    const phase = obj.phase ? String(obj.phase) : '';
+    const title = String(obj.title || obj.name || obj.milestone || obj.description || '');
+    const status = obj.status ? String(obj.status) : '';
+    return (
+      <div className="flex flex-wrap items-center gap-1.5">
+        {phase && <span className="font-semibold text-slate-900 dark:text-white">{phase}:</span>}
+        <span>{title || formatFlexibleText(obj)}</span>
+        {status && (
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            {status}
+          </span>
+        )}
+      </div>
+    );
+  }
+  return <span>{String(m ?? '')}</span>;
+}
+
 export const OpportunitiesListPage: React.FC = () => {
   const { projects, loadingPortfolio, portfolioError, compareIds, toggleCompare } = useAuth();
   const [search, setSearch] = useState('');
@@ -440,8 +485,11 @@ export const ProjectDetailPage: React.FC = () => {
     .map((s) => s.trim())
     .filter(Boolean);
 
-  const projectSpecs = project.extension?.Specs || [];
-  const projectFaqs = project.extension?.FAQs || [];
+  const projectFeatures = Array.isArray(project.Features) ? project.Features : [];
+  const projectRevenueStreams = Array.isArray(project.RevenueStreams) ? project.RevenueStreams : [];
+  const projectMilestones = Array.isArray(project.LaunchMilestones) ? project.LaunchMilestones : [];
+  const projectSpecs = Array.isArray(project.extension?.Specs) ? project.extension.Specs : [];
+  const projectFaqs = Array.isArray(project.extension?.FAQs) ? project.extension.FAQs : [];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -591,10 +639,10 @@ export const ProjectDetailPage: React.FC = () => {
             Core Platform Capabilities
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
-            {(project.Features || []).map((f, i) => (
+            {projectFeatures.map((f, i) => (
               <li key={i} className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                <span>{f}</span>
+                <span>{formatFlexibleText(f)}</span>
               </li>
             ))}
           </ul>
@@ -606,10 +654,10 @@ export const ProjectDetailPage: React.FC = () => {
           </h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{project.BusinessModel}</p>
           <ul className="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
-            {(project.RevenueStreams || []).map((r, i) => (
+            {projectRevenueStreams.map((r, i) => (
               <li key={i} className="flex items-start gap-2.5 rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/60">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-                <span>{r}</span>
+                <span>{formatFlexibleText(r)}</span>
               </li>
             ))}
           </ul>
@@ -661,10 +709,10 @@ export const ProjectDetailPage: React.FC = () => {
         <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
           <h3 className="text-base font-bold">Launch Milestones &amp; Risk Notes</h3>
           <ul className="mt-3 space-y-2 text-xs text-slate-700 dark:text-slate-300">
-            {(project.LaunchMilestones || []).map((m, i) => (
+            {projectMilestones.map((m, i) => (
               <li key={i} className="flex items-start gap-2">
                 <span className="mt-0.5 font-bold text-brand-700">0{i + 1}.</span>
-                <span>{m}</span>
+                <div className="flex-1">{renderMilestoneItem(m)}</div>
               </li>
             ))}
           </ul>
@@ -687,14 +735,14 @@ export const ProjectDetailPage: React.FC = () => {
               <h2 className="font-display text-lg font-bold">Specifications &amp; Deliverables</h2>
               <dl className="mt-4 divide-y divide-slate-100 text-xs dark:divide-slate-800">
                 {projectSpecs.map((spec, idx) =>
-                  typeof spec === 'string' ? (
-                    <div key={idx} className="py-2.5 text-slate-700 dark:text-slate-300">
-                      {spec}
+                  spec && typeof spec === 'object' && 'label' in spec && 'value' in spec ? (
+                    <div key={idx} className="flex justify-between gap-4 py-2.5">
+                      <dt className="font-semibold text-slate-500">{String(spec.label)}</dt>
+                      <dd className="text-right font-medium text-slate-900 dark:text-white">{String(spec.value)}</dd>
                     </div>
                   ) : (
-                    <div key={idx} className="flex justify-between gap-4 py-2.5">
-                      <dt className="font-semibold text-slate-500">{spec.label}</dt>
-                      <dd className="text-right font-medium text-slate-900 dark:text-white">{spec.value}</dd>
+                    <div key={idx} className="py-2.5 text-slate-700 dark:text-slate-300">
+                      {formatFlexibleText(spec)}
                     </div>
                   )
                 )}
@@ -715,12 +763,12 @@ export const ProjectDetailPage: React.FC = () => {
                         onClick={() => setOpenProjectFaq(open ? null : idx)}
                         className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold"
                       >
-                        <span>{faq.question}</span>
+                        <span>{String(faq?.question || '')}</span>
                         <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
                       </button>
                       {open && (
                         <div className="border-t border-slate-100 px-3.5 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
-                          {faq.answer}
+                          {String(faq?.answer || '')}
                         </div>
                       )}
                     </div>
