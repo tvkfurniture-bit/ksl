@@ -148,23 +148,23 @@ export const OpportunitiesListPage: React.FC = () => {
         )}
       </div>
 
-      {/* Filters Toolbar */}
-      <div className="mt-8 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft md:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
+      {/* Filters Toolbar (UI-04 Fixed: Uniform h-11 heights & vertically aligned controls) */}
+      <div className="mt-8 grid items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-soft md:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
         <div className="relative md:col-span-5">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, industry, or tech stack..."
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm focus:border-brand-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm focus:border-brand-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800"
           />
         </div>
         <div className="md:col-span-3">
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm dark:border-slate-700 dark:bg-slate-800"
             aria-label="Filter by category"
           >
             <option value="ALL">All Categories</option>
@@ -173,11 +173,11 @@ export const OpportunitiesListPage: React.FC = () => {
             ))}
           </select>
         </div>
-        <div className="md:col-span-3">
+        <div className="md:col-span-2">
           <select
             value={availabilityFilter}
             onChange={(e) => setAvailabilityFilter(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm dark:border-slate-700 dark:bg-slate-800"
             aria-label="Filter by availability"
           >
             <option value="ALL">All Availability</option>
@@ -186,15 +186,15 @@ export const OpportunitiesListPage: React.FC = () => {
             ))}
           </select>
         </div>
-        <div className="flex items-center md:col-span-1 md:justify-end">
-          <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <div className="md:col-span-2 md:justify-self-end">
+          <label className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
             <input
               type="checkbox"
               checked={featuredOnly}
               onChange={(e) => setFeaturedOnly(e.target.checked)}
               className="rounded border-slate-300 accent-brand-700"
             />
-            Featured
+            Featured Only
           </label>
         </div>
       </div>
@@ -228,7 +228,7 @@ export const OpportunitiesListPage: React.FC = () => {
                 <ProjectVisualCover project={project} className="h-48 w-full" />
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-indigo-300">
+                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-indigo-950 dark:text-brand-300">
                       {project.Category || 'Digital Business'}
                     </span>
                     <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
@@ -498,10 +498,12 @@ export const ProjectDetailPage: React.FC = () => {
         <span className="text-slate-900 dark:text-white">{project.ProjectName}</span>
       </div>
 
-      {/* Top Commercial Dossier Header */}
-      <div className="grid gap-8 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card lg:grid-cols-12 lg:p-8 dark:border-slate-800 dark:bg-slate-900">
-        <div className="lg:col-span-5">
-          <ProjectVisualCover project={project} className="h-64 w-full rounded-xl sm:h-80" />
+      {/* Top Commercial Dossier Header (UI-05 Fixed: Well-balanced split & proportioned visual showcase) */}
+      <div className="grid items-stretch gap-8 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card lg:grid-cols-12 lg:p-8 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col justify-between lg:col-span-5">
+          <div className="overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 p-2 shadow-soft dark:border-slate-800 dark:bg-slate-800/40">
+            <ProjectVisualCover project={project} className="h-64 w-full rounded-xl sm:h-72 lg:h-80" />
+          </div>
           <div className="mt-4">
             <SocialShareBar
               title={project.ProjectName}
